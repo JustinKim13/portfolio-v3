@@ -1,46 +1,49 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Briefcase, Code2, Cpu } from "lucide-react";
+import { useState } from "react";
+import { Briefcase, Code2, Play } from "lucide-react";
+import { wrappedSlides } from "@/constants";
+import { WrappedStory } from "@/components/ui/WrappedStory";
 import { getGreeting } from "@/lib/utils";
 import { staggerContainer, fadeInUp, scaleIn } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { NowPlayingCard } from "@/components/ui/NowPlayingCard";
 
-const featuredCards = [
+
+const jumpCards = [
+  {
+    id: "wrapped",
+    title: "Play my Wrapped",
+    subtitle: "Highlights in 60 seconds",
+    gradient: "linear-gradient(135deg, #1db954 0%, #065f46 100%)",
+    icon: Play,
+  },
   {
     id: "experience",
     title: "Experience",
     subtitle: "2023 – 2026",
     gradient: "linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%)",
     icon: Briefcase,
-    href: "#experience",
   },
   {
     id: "projects",
     title: "Top Projects",
-    subtitle: "5 shipped, 2 live",
+    subtitle: "5 projects, 2 live",
     gradient: "linear-gradient(135deg, #00b894 0%, #00cec9 100%)",
     icon: Code2,
-    href: "#projects",
-  },
-  {
-    id: "skills",
-    title: "Top Genres",
-    subtitle: "Skills & tools",
-    gradient: "linear-gradient(135deg, #ff9f43 0%, #ee5a24 100%)",
-    icon: Cpu,
-    href: "#skills",
   },
 ];
 
 export function Hero() {
+  const [storyOpen, setStoryOpen] = useState(false);
+
+  const handleCardClick = (id: string) => {
+    if (id === "wrapped") setStoryOpen(true);
+    else document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
   const greeting = getGreeting();
 
-  const handleCardClick = (href: string) => {
-    const id = href.replace("#", "");
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
 
   return (
     <section
@@ -71,25 +74,15 @@ export function Hero() {
           {greeting}, I&apos;m Justin
         </motion.h1>
         <motion.p className="text-sp-subdued mt-1.5" variants={fadeInUp}>
-          CS / DS @ UW-Madison | MSCS @ UT Austin
+          MSCS @ UT Austin | UW-Madison CS / DS Grad
         </motion.p>
       </motion.div>
 
-      {/* Quick stats — same subdued metadata-line idiom used on the
-          Projects header, instead of a generic number-over-label grid */}
-      <motion.p
-        className="text-sp-subdued text-sm mb-5"
-        variants={fadeInUp}
-        initial="hidden"
-        animate="show"
-      >
-        6 projects shipped • 3 internships • 3.76 GPA
-      </motion.p>
 
       <div className="grid lg:grid-cols-[1fr_300px] xl:grid-cols-[1fr_340px] gap-8 xl:gap-12 items-start">
         {/* Left column: the recruiter path */}
         <div className="min-w-0">
-          {/* Featured Playlist Cards */}
+          {/* Jump-in cards: the Wrapped story plus the two sections recruiters want */}
           <motion.div
             className="mb-5"
             variants={staggerContainer(0.05, 0.25)}
@@ -103,13 +96,13 @@ export function Hero() {
               Jump in
             </motion.h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {featuredCards.map((card) => {
+              {jumpCards.map((card) => {
                 const Icon = card.icon;
                 return (
                   <motion.button
                     key={card.id}
                     variants={scaleIn}
-                    onClick={() => handleCardClick(card.href)}
+                    onClick={() => handleCardClick(card.id)}
                     className={cn(
                       "relative flex items-center gap-3 rounded-md overflow-hidden",
                       "bg-sp-card hover:bg-sp-card-hover transition-colors text-left",
@@ -117,7 +110,6 @@ export function Hero() {
                     )}
                     data-cursor="hover"
                   >
-                    {/* Colored slab on left */}
                     <div
                       className="w-16 h-full flex-shrink-0 flex items-center justify-center"
                       style={{ background: card.gradient }}
@@ -131,24 +123,6 @@ export function Hero() {
                       <p className="text-sp-subdued text-xs mt-0.5 truncate">
                         {card.subtitle}
                       </p>
-                    </div>
-                    {/* Play chip floats over the card so it never squeezes the text */}
-                    <div
-                      className={cn(
-                        "absolute right-3 top-1/2 -translate-y-1/2",
-                        "w-9 h-9 rounded-full bg-sp-green",
-                        "flex items-center justify-center",
-                        "opacity-0 group-hover:opacity-100 translate-y-[-40%] group-hover:translate-y-[-50%]",
-                        "transition-all duration-200 shadow-lg"
-                      )}
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="black"
-                        className="w-4 h-4 ml-0.5"
-                      >
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
                     </div>
                   </motion.button>
                 );
@@ -170,38 +144,25 @@ export function Hero() {
                 About me
               </p>
               <p className="text-sp-text text-sm leading-normal">
-                Hey! I&apos;m Justin Kim — a Computer Science and Data Science
-                student at UW&ndash;Madison who builds and deploys full-stack
-                systems and production backend infrastructure. I care a lot
-                about understanding how systems actually work under the hood,
-                from distributed services to model training pipelines.
-              </p>
-              <p className="text-sp-text text-sm leading-normal mt-2.5">
-                I&apos;m especially interested in machine learning,
-                particularly <span className="text-sp-green font-medium">LLMs</span>{" "}
-                and{" "}
-                <span className="text-sp-green font-medium">
-                  agentic systems
-                </span>
-                . I&apos;ve built language models from scratch to deeply
-                understand their mechanics, and I&apos;m a member of the{" "}
-                <span className="text-sp-green font-medium">
-                  WAISI AI Safety Fundamentals
-                </span>{" "}
-                technical cohort, where I explore alignment and long-term
-                safety in advanced AI systems.
-              </p>
-              <p className="text-sp-text text-sm leading-normal mt-2.5">
-                I&apos;m graduating from UW&ndash;Madison in December 2026 and
-                pursuing an online{" "}
+                Hey! I&apos;m Justin Kim — an{" "}
                 <span className="text-sp-green font-medium">
                   M.S. in Computer Science
                 </span>{" "}
-                at{" "}
-                <span className="text-sp-green font-medium">
-                  UT Austin
-                </span>
-                , expected May 2028.
+                student at{" "}
+                <span className="text-sp-green font-medium">UT Austin</span>{" "}
+                (expected May 2028) and a UW&ndash;Madison Computer Science and
+                Data Science grad. I like working directly with the people who
+                will use what I build: at Capital One I partnered with workflow
+                engineers to turn a 2+ day manual process into an LLM tool that
+                takes under an hour, and I co-founded MadLease, which I run end
+                to end for 500+ users.
+              </p>
+              <p className="text-sp-text text-sm leading-normal mt-2.5">
+                On the ML side, I focus on{" "}
+                <span className="text-sp-green font-medium">LLM agents</span>
+                {" "}&mdash; tool layers, retrieval, and evals &mdash; and
+                I&apos;ve built language models from scratch to understand how
+                they work.
               </p>
               <div className="mt-3.5 flex gap-3">
                 <a
@@ -242,6 +203,11 @@ export function Hero() {
           <NowPlayingCard />
         </div>
       </div>
+      <WrappedStory
+        slides={wrappedSlides}
+        open={storyOpen}
+        onClose={() => setStoryOpen(false)}
+      />
     </section>
   );
 }

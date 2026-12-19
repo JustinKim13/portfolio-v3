@@ -13,13 +13,13 @@ export const metadata: Metadata = {
   },
   title: "Justin Kim — Portfolio",
   description:
-    "CS / DS student at UW-Madison building full-stack systems, production ML infrastructure, and exploring LLMs and AI safety.",
+    "Engineer building LLM agents and full-stack tools alongside the people who use them. MSCS student at UT Austin, UW-Madison CS / DS grad.",
   keywords: ["software engineer", "machine learning", "portfolio", "React", "TypeScript"],
   authors: [{ name: "Justin Kim" }],
   openGraph: {
     title: "Justin Kim — Portfolio",
     description:
-      "CS / DS student at UW-Madison building full-stack systems, production ML infrastructure, and exploring LLMs and AI safety.",
+      "Engineer building LLM agents and full-stack tools alongside the people who use them. MSCS student at UT Austin, UW-Madison CS / DS grad.",
     type: "website",
     url: "https://justinkim.vercel.app",
     images: [
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Justin Kim — Portfolio",
     description:
-      "CS / DS student at UW-Madison building full-stack systems, production ML infrastructure, and exploring LLMs and AI safety.",
+      "Engineer building LLM agents and full-stack tools alongside the people who use them. MSCS student at UT Austin, UW-Madison CS / DS grad.",
     images: ["https://justinkim.vercel.app/og-image.png"],
   },
 };

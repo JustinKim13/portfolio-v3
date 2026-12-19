@@ -1,7 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { wrappedYears } from "@/constants";
+import { Play } from "lucide-react";
+import { wrappedYears, wrappedSlides } from "@/constants";
+import { WrappedStory } from "@/components/ui/WrappedStory";
 import type { WrappedYear } from "@/types";
 import { staggerContainer, fadeInUp } from "@/lib/motion";
 
@@ -55,7 +58,7 @@ function WrappedCard({ data, index }: WrappedCardProps) {
         {/* Role */}
         <div className="mb-6">
           <p className="text-white/90 text-xs uppercase tracking-widest mb-1">
-            Your #1 Role
+            Your top roles
           </p>
           <p className="text-white font-bold leading-snug text-lg md:text-xl">
             {data.headline}
@@ -72,8 +75,13 @@ function WrappedCard({ data, index }: WrappedCardProps) {
               <span className="text-white/85 text-xs font-mono w-4 flex-shrink-0 pt-0.5">
                 {i + 1}
               </span>
-              <span className="text-white text-sm leading-relaxed font-medium">
-                {point}
+              <span className="min-w-0">
+                <span className="block text-white/80 text-[11px] font-bold uppercase tracking-wider mb-0.5">
+                  {point.org}
+                </span>
+                <span className="block text-white text-sm leading-relaxed font-medium">
+                  {point.text}
+                </span>
               </span>
             </li>
           ))}
@@ -89,6 +97,8 @@ function WrappedCard({ data, index }: WrappedCardProps) {
 }
 
 export function Experience() {
+  const [storyOpen, setStoryOpen] = useState(false);
+
   return (
     <section id="experience" className="py-12 md:py-20">
       <div className="max-w-7xl mx-auto px-6 sm:px-12">
@@ -115,7 +125,22 @@ export function Experience() {
           <motion.p className="text-sp-subdued mt-2" variants={fadeInUp}>
             Four years of shipping — most recent on top
           </motion.p>
+          <motion.button
+            variants={fadeInUp}
+            onClick={() => setStoryOpen(true)}
+            className="mt-5 inline-flex items-center gap-2.5 rounded-full bg-sp-green hover:bg-sp-green-hover hover:scale-[1.03] transition-all px-6 py-3 text-black font-bold"
+            data-cursor="hover"
+          >
+            <Play size={16} fill="currentColor" />
+            Play my Wrapped
+          </motion.button>
         </motion.div>
+
+        <WrappedStory
+          slides={wrappedSlides}
+          open={storyOpen}
+          onClose={() => setStoryOpen(false)}
+        />
 
         {/* Card grid: uniform 2-up, most recent year first */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

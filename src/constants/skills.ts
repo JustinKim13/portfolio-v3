@@ -2,14 +2,30 @@ import type { SkillGenre } from "@/types";
 
 export const skillGenres: SkillGenre[] = [
   {
+    name: "AI Systems & Tooling",
+    color: "#ff9f43",
+    bgColor: "rgba(255, 159, 67, 0.15)",
+    skills: [
+      "LLM Agents",
+      "Tool Calling",
+      "Evals",
+      "Claude & OpenAI APIs",
+      "Vertex AI",
+      "RAG Pipelines",
+      "GraphRAG",
+      "pgvector",
+      "Hugging Face",
+      "Fine-tuning (BERT)",
+    ],
+  },
+  {
     name: "Languages",
     color: "#61dafb",
     bgColor: "rgba(97, 218, 251, 0.15)",
     skills: [
       "Python",
       "Java",
-      "JavaScript",
-      "TypeScript",
+      "JavaScript / TypeScript",
       "Go",
       "C",
       "SQL",
@@ -44,23 +60,6 @@ export const skillGenres: SkillGenre[] = [
       "Docker",
       "Git",
       "Pub/Sub",
-    ],
-  },
-  {
-    name: "AI Systems & Tooling",
-    color: "#ff9f43",
-    bgColor: "rgba(255, 159, 67, 0.15)",
-    skills: [
-      "LLM Agents",
-      "Tool Calling",
-      "Evals",
-      "Claude & OpenAI APIs",
-      "Vertex AI",
-      "RAG Pipelines",
-      "GraphRAG",
-      "pgvector",
-      "Hugging Face",
-      "Fine-tuning (BERT)",
     ],
   },
 ];

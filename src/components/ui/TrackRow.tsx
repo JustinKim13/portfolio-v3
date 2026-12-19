@@ -134,6 +134,11 @@ export function TrackRow({ project, index }: TrackRowProps) {
             <p className="text-sp-text text-xs truncate mt-0.5">
               {project.description}
             </p>
+            {project.highlight && (
+              <p className="text-sp-green text-xs font-semibold truncate mt-0.5">
+                {project.highlight}
+              </p>
+            )}
             <p className="text-sp-subdued/80 text-[11px] font-mono truncate mt-1">
               {project.tags.map((t) => t.name).join(" · ")}
             </p>

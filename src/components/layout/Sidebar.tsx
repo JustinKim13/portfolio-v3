@@ -1,47 +1,10 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { Home, Briefcase, Code2, Cpu, Mail } from "lucide-react";
-import { useEffect, useState } from "react";
-
-const navItems = [
-  { href: "#hero", label: "Home", icon: Home },
-  { href: "#experience", label: "Experience", icon: Briefcase },
-  { href: "#projects", label: "Projects", icon: Code2 },
-  { href: "#skills", label: "Skills", icon: Cpu },
-  { href: "#contact", label: "Contact", icon: Mail },
-];
+import { useSectionNav, navItems } from "@/hooks/useSectionNav";
 
 export function Sidebar() {
-  const [activeSection, setActiveSection] = useState("hero");
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const mostVisible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (mostVisible) setActiveSection(mostVisible.target.id);
-      },
-      { threshold: 0.3 }
-    );
-
-    navItems.forEach(({ href }) => {
-      const id = href.replace("#", "");
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
-  const handleNavClick = (href: string) => {
-    const id = href.replace("#", "");
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  const { navigate, activeSection } = useSectionNav();
 
   return (
     <aside
@@ -63,7 +26,7 @@ export function Sidebar() {
               Justin Kim
             </p>
             <p className="text-sp-subdued text-xs truncate">
-              SWE / MLE
+              AI &amp; Software Engineer
             </p>
           </div>
         </div>
@@ -81,7 +44,7 @@ export function Sidebar() {
             return (
               <li key={href}>
                 <button
-                  onClick={() => handleNavClick(href)}
+                  onClick={() => navigate(href)}
                   className={cn(
                     "w-full flex items-center gap-3 px-3 py-2 rounded-md",
                     "text-sm font-medium transition-colors text-left",

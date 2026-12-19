@@ -5,7 +5,7 @@ export interface WrappedYear {
   stat: string;            // e.g. "You shipped 3 projects"
   company: string;
   role: string;
-  points: string[];        // accomplishments as "tracks"
+  points: { org: string; text: string }[]; // accomplishments as "tracks"
   color: string;           // accent color for text
 }
 
@@ -20,6 +20,7 @@ export interface Project {
   github?: string;
   live?: string;
   duration: string;        // "3 months" — shown as track duration
+  highlight?: string;      // one-line result shown in the row, e.g. "500+ users"
   featured?: boolean;
 }
 
@@ -36,4 +37,12 @@ export interface Experience {
   date: string;
   points: string[];
   icon: string;
+}
+
+export interface WrappedSlide {
+  kicker: string;          // small line above the number
+  value: string;           // the huge number
+  caption: string;         // what it means
+  source: string;          // where it came from (org / project)
+  gradient: string;
 }

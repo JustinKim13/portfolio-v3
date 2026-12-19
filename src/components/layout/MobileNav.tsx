@@ -1,48 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Home, Briefcase, Code2, Cpu, Mail } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-const navItems = [
-  { href: "#hero", label: "Home", icon: Home },
-  { href: "#experience", label: "Experience", icon: Briefcase },
-  { href: "#projects", label: "Projects", icon: Code2 },
-  { href: "#skills", label: "Skills", icon: Cpu },
-  { href: "#contact", label: "Contact", icon: Mail },
-];
+import { useSectionNav, navItems } from "@/hooks/useSectionNav";
 
 /**
  * Spotify-style bottom tab bar — mobile has no sidebar, so without this
  * there is no way to jump between sections on a phone.
  */
 export function MobileNav() {
-  const [activeSection, setActiveSection] = useState("hero");
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const mostVisible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (mostVisible) setActiveSection(mostVisible.target.id);
-      },
-      { threshold: 0.3 }
-    );
-
-    navItems.forEach(({ href }) => {
-      const el = document.getElementById(href.replace("#", ""));
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
-  const handleNavClick = (href: string) => {
-    document
-      .getElementById(href.replace("#", ""))
-      ?.scrollIntoView({ behavior: "smooth" });
-  };
+  const { navigate, activeSection } = useSectionNav();
 
   return (
     <nav
@@ -54,11 +20,11 @@ export function MobileNav() {
       aria-label="Section navigation"
     >
       {navItems.map(({ href, label, icon: Icon }) => {
-        const isActive = activeSection === href.replace("#", "");
+        const isActive = activeSection === href.slice(1);
         return (
           <button
             key={href}
-            onClick={() => handleNavClick(href)}
+            onClick={() => navigate(href)}
             className={cn(
               "flex flex-col items-center justify-center gap-0.5 flex-1",
               "transition-colors",

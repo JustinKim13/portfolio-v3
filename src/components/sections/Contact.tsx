@@ -78,7 +78,7 @@ export function Contact() {
               Justin Kim
             </h2>
             <p className="text-sp-subdued text-sm mt-1">
-              CS / DS @ UW-Madison 
+              MSCS @ UT Austin | UW-Madison CS / DS Grad
             </p>
           </div>
         </motion.div>
