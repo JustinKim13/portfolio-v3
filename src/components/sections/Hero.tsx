@@ -71,7 +71,7 @@ export function Hero() {
           {greeting}, I&apos;m Justin
         </motion.h1>
         <motion.p className="text-sp-subdued mt-1.5" variants={fadeInUp}>
-          CS / DS @ UW-Madison | Incoming MSCS @ Georgia Tech
+          CS / DS @ UW-Madison | MSCS @ UT Austin
         </motion.p>
       </motion.div>
 
@@ -192,15 +192,16 @@ export function Hero() {
                 safety in advanced AI systems.
               </p>
               <p className="text-sp-text text-sm leading-normal mt-2.5">
-                I&apos;m starting my{" "}
+                I&apos;m graduating from UW&ndash;Madison in December 2026 and
+                pursuing an online{" "}
                 <span className="text-sp-green font-medium">
                   M.S. in Computer Science
                 </span>{" "}
-                (Machine Learning specialization) at{" "}
+                at{" "}
                 <span className="text-sp-green font-medium">
-                  Georgia Tech
-                </span>{" "}
-                in Spring 2027, part-time alongside full-time work.
+                  UT Austin
+                </span>
+                , expected May 2028.
               </p>
               <div className="mt-3.5 flex gap-3">
                 <a

@@ -6,13 +6,13 @@ export const projects: Project[] = [
     title: "MadLease",
     description: "Live student sublease platform for UW-Madison students",
     longDescription:
-      "MadLease is a production sublease marketplace built for UW-Madison students. Features a Spring Boot backend with AES-GCM encrypted in-app messaging, AWS S3 presigned uploads, Firebase Auth with Google OAuth, and a React frontend powered by TanStack Query. Live at madlease.net.",
+      "MadLease is a production sublease and parking marketplace for UW-Madison students, with 500+ users, 300+ listings, and 50K+ page views. A React/Vite frontend (TanStack Query) talks to a Spring Boot API on PostgreSQL, with Firebase Auth, AES-GCM encrypted renter–lister messaging across 550+ chats, and listing photos uploaded straight to S3 via presigned URLs and served through CloudFront. A review queue, instant suspensions, and posting rate limits shut down a scam-listing attack, and a Claude-powered Reddit agent drafts outreach for human approval. Live at madlease.net.",
     tags: [
       { name: "Spring Boot", color: "#6db33f" },
       { name: "PostgreSQL", color: "#336791" },
       { name: "AWS S3", color: "#ff9900" },
       { name: "React", color: "#61dafb" },
-      { name: "Docker", color: "#2496ed" },
+      { name: "Firebase", color: "#ffca28" },
     ],
     image: "/projects/madlease.png",
     modalImage: "/projects/madlease-modal.png",
@@ -25,7 +25,7 @@ export const projects: Project[] = [
     title: "QuizClash",
     description: "AI-powered real-time multiplayer quiz platform",
     longDescription:
-      "QuizClash turns PDFs and YouTube videos into Kahoot-style games via a 5-stage ML pipeline — OCR and Whisper for content ingestion, T5 for question generation, RoBERTa for answer extraction, and Sense2Vec for distractor selection. A WebSocket engine powers synchronized timers, answer locking, and score reveals for 40+ concurrent players across public/private rooms, on a Node.js/Express backend with a React frontend. Reached 75% manually evaluated question relevance in testing.",
+      "QuizClash turns PDFs and YouTube videos into Kahoot-style games via a 5-stage ML pipeline — OCR and Whisper for content ingestion, T5 for question generation, RoBERTa for answer extraction, and Sense2Vec candidates ranked with MiniLM embeddings + MMR for distractor selection. A WebSocket engine powers synchronized timers, answer locking, and score reveals for 40+ concurrent players across public/private rooms, on a Node.js/Express backend with a React frontend. Reached 75% manually evaluated question relevance in testing.",
     tags: [
       { name: "T5 Transformers", color: "#ff6b35" },
       { name: "Node.js", color: "#8cc84b" },
